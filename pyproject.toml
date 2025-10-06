@@ -1,0 +1,15 @@
+[project]
+name = "electronics-network"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "celery>=5.5.3",
+    "django>=5.2.7",
+    "django-celery-beat>=2.8.1",
+    "django-filter>=25.2",
+    "djangorestframework>=3.16.1",
+    "djangorestframework-stubs>=3.16.4",
+    "psycopg2-binary>=2.9.10",
+    "ruff>=0.13.3",
+]
