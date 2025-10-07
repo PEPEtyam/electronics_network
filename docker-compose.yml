@@ -1,6 +1,6 @@
 services:
-  web:
-    container_name: django-service
+  app:
+    container_name: app
     working_dir: /app
     build:
       context: .
@@ -37,12 +37,26 @@ services:
     ports:
       - "6379:6379"
 
-  celery:
-    container_name: celery
+  celery_worker:
+    container_name: celery_worker
     build:
       context: .
       dockerfile: Dockerfile
-    command: celery -A todo_core worker -l info
+    command: celery -A config worker -l info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - pgdb
+
+  celery_beat:
+    container_name: celery_beat
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
     volumes:
       - .:/app
     env_file:
