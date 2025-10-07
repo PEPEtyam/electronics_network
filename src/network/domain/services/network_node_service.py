@@ -1,5 +1,4 @@
-from src.network.domain.abc_repositories.abc_network_node import \
-    INetworkNodeRepository
+from src.network.domain.abc_repositories.abc_network_node import INetworkNodeRepository
 from src.network.domain.entities.network_node import NetworkNodeEntity
 
 
@@ -17,8 +16,7 @@ class NetworkNodeService:
 
         return supplier.hierarchy_level + 1
 
-    def validate_supplier(self, node: NetworkNodeEntity,
-                          supplier_id: int | None) -> bool:
+    def validate_supplier(self, node: NetworkNodeEntity, supplier_id: int | None) -> bool:
         if supplier_id is None:
             return True
 

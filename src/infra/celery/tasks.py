@@ -8,14 +8,13 @@ from django.apps import apps
 @shared_task(bind=True)
 def increase_debt_task(self):
     try:
-        NetworkNodeRepository = apps.get_model('network',
-                                               'NetworkNodeRepository')
-        DebtService = apps.get_model('network', 'DebtService')
+        NetworkNodeRepository = apps.get_model("network", "NetworkNodeRepository")
+        DebtService = apps.get_model("network", "DebtService")
 
         repository = NetworkNodeRepository()
         debt_service = DebtService(repository)
 
-        amount = Decimal(str(random.uniform(5, 500))).quantize(Decimal('0.01'))
+        amount = Decimal(str(random.uniform(5, 500))).quantize(Decimal("0.01"))
         debt_service.increase_all_debts(amount)
 
         return f"Debt increased by {amount} - task {self.request.id}"
@@ -27,15 +26,13 @@ def increase_debt_task(self):
 @shared_task(bind=True)
 def decrease_debt_task(self):
     try:
-        NetworkNodeRepository = apps.get_model('network',
-                                               'NetworkNodeRepository')
-        DebtService = apps.get_model('network', 'DebtService')
+        NetworkNodeRepository = apps.get_model("network", "NetworkNodeRepository")
+        DebtService = apps.get_model("network", "DebtService")
 
         repository = NetworkNodeRepository()
         debt_service = DebtService(repository)
 
-        amount = Decimal(str(random.uniform(100, 10000))).quantize(
-            Decimal('0.01'))
+        amount = Decimal(str(random.uniform(100, 10000))).quantize(Decimal("0.01"))
         debt_service.decrease_all_debts(amount)
 
         return f"Debt decreased by {amount} - task {self.request.id}"
@@ -47,9 +44,8 @@ def decrease_debt_task(self):
 @shared_task(bind=True)
 def clear_debt_async_task(self, node_ids: list[int]):
     try:
-        NetworkNodeRepository = apps.get_model('network',
-                                               'NetworkNodeRepository')
-        DebtService = apps.get_model('network', 'DebtService')
+        NetworkNodeRepository = apps.get_model("network", "NetworkNodeRepository")
+        DebtService = apps.get_model("network", "DebtService")
 
         repository = NetworkNodeRepository()
         debt_service = DebtService(repository)

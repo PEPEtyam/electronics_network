@@ -10,10 +10,10 @@ class Product(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        db_table = 'products'
-        verbose_name = 'Product'
-        verbose_name_plural = 'Products'
-        ordering = ['-release_date']
+        db_table = "products"
+        verbose_name = "Product"
+        verbose_name_plural = "Products"
+        ordering = ["-release_date"]
 
     def __str__(self):
         return f"{self.name} - {self.model}"

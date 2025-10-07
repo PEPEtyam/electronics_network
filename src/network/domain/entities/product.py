@@ -11,5 +11,4 @@ class ProductEntity:
 
     def __post_init__(self):
         if len(self.name) > 25:
-            raise ValueError(
-                "Product name cannot be longer than 25 characters")
+            raise ValueError("Product name cannot be longer than 25 characters")

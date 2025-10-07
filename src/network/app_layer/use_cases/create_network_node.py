@@ -1,31 +1,28 @@
 import datetime
 from decimal import Decimal
 
-from src.network.app_layer.validators.network_node_validator import \
-    NetworkNodeValidator
-from src.network.domain.abc_repositories.abc_network_node import \
-    INetworkNodeRepository
+from src.network.app_layer.validators.network_node_validator import NetworkNodeValidator
+from src.network.domain.abc_repositories.abc_network_node import INetworkNodeRepository
 from src.network.domain.entities.network_node import NetworkNodeEntity
 from src.network.domain.services.network_node_service import NetworkNodeService
 
 
 class CreateNetworkNodeUseCase:
-    def __init__(self, repository: INetworkNodeRepository,
-                 service: NetworkNodeService):
+    def __init__(self, repository: INetworkNodeRepository, service: NetworkNodeService):
         self._repository = repository
         self._service = service
         self._validator = NetworkNodeValidator()
 
     def execute(
-            self,
-            name: str,
-            email: str,
-            country: str,
-            city: str,
-            street: str,
-            house_number: str,
-            supplier_id: int | None = None,
-            debt: Decimal = Decimal('0'),
+        self,
+        name: str,
+        email: str,
+        country: str,
+        city: str,
+        street: str,
+        house_number: str,
+        supplier_id: int | None = None,
+        debt: Decimal = Decimal("0"),
     ) -> NetworkNodeEntity:
         self._validator.validate_name(name)
         self._validator.validate_email(email)

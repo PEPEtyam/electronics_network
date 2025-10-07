@@ -25,24 +25,21 @@ class NetworkNodeValidator:
     @staticmethod
     def validation_address(country: str, city: str, street: str, house_number: str):
         if len(country) > 100:
-            raise ValidationError(
-                "Country name cannot be longer than 100 characters")
+            raise ValidationError("Country name cannot be longer than 100 characters")
 
-        if not re.match(r'^[a-zA-Z\s\-]+$', country):
+        if not re.match(r"^[a-zA-Z\s\-]+$", country):
             raise ValidationError("Country name contains invalid characters")
 
         if len(city) > 100:
-            raise ValidationError(
-                "City name cannot be longer than 100 characters")
+            raise ValidationError("City name cannot be longer than 100 characters")
 
-        if not re.match(r'^[a-zA-Z\s\-\.]+$', city):
+        if not re.match(r"^[a-zA-Z\s\-\.]+$", city):
             raise ValidationError("City name contains invalid characters")
 
         if len(street) > 200:
-            raise ValidationError(
-                "Street name cannot be longer than 200 characters")
-        if not re.match(r'^[a-zA-Z0-9\s\-\.\,]+$', street):
+            raise ValidationError("Street name cannot be longer than 200 characters")
+        if not re.match(r"^[a-zA-Z0-9\s\-\.\,]+$", street):
             raise ValidationError("Street name contains invalid characters")
 
-        if not re.match(r'^[a-zA-Z0-9/\-\s]+$', house_number):
+        if not re.match(r"^[a-zA-Z0-9/\-\s]+$", house_number):
             raise ValidationError("House number contains invalid characters")

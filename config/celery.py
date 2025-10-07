@@ -15,18 +15,18 @@ app.conf.update(
 )
 
 app.conf.beat_schedule = {
-    'increase-debt-every-3-hours': {
-        'task': 'src.infra.celery.tasks.increase_debt_task',
-        'schedule': crontab(minute=0, hour='*/3'),
-        'args': (),
+    "increase-debt-every-3-hours": {
+        "task": "src.infra.celery.tasks.increase_debt_task",
+        "schedule": crontab(minute=0, hour="*/3"),
+        "args": (),
     },
-    'decrease-debt-daily': {
-        'task': 'src.infra.celery.tasks.decrease_debt_task',
-        'schedule': crontab(minute=30, hour=6),
-        'args': (),
+    "decrease-debt-daily": {
+        "task": "src.infra.celery.tasks.decrease_debt_task",
+        "schedule": crontab(minute=30, hour=6),
+        "args": (),
     },
 }
 
-app.conf.timezone = 'UTC'
+app.conf.timezone = "UTC"
 
 app.autodiscover_tasks()

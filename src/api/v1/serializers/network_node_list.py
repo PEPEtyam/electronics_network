@@ -6,7 +6,7 @@ from src.infra.database.models.network_node import NetworkNode
 
 class NetworkNodeListSerializer(serializers.ModelSerializer):
     supplier_name = serializers.CharField(
-        source='supplier.name',
+        source="supplier.name",
         read_only=True,
     )
     products = ProductSerializer(many=True, read_only=True)
@@ -14,18 +14,18 @@ class NetworkNodeListSerializer(serializers.ModelSerializer):
     class Meta:
         model = NetworkNode
         fields = [
-            'id',
-            'name',
-            'email',
-            'country',
-            'city',
-            'street',
-            'house_number',
-            'supplier',
-            'supplier_name',
-            'debt',
-            'hierarchy_level',
-            'products',
-            'created_at'
+            "id",
+            "name",
+            "email",
+            "country",
+            "city",
+            "street",
+            "house_number",
+            "supplier",
+            "supplier_name",
+            "debt",
+            "hierarchy_level",
+            "products",
+            "created_at",
         ]
-        read_only_fields = ['id', 'hierarchy_level', 'created_at', 'debt']
+        read_only_fields = ["id", "hierarchy_level", "created_at", "debt"]

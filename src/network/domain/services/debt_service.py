@@ -1,5 +1,4 @@
-from src.network.domain.abc_repositories.abc_network_node import \
-    INetworkNodeRepository
+from src.network.domain.abc_repositories.abc_network_node import INetworkNodeRepository
 
 
 class DebtService:

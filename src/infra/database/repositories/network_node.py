@@ -3,13 +3,11 @@ from decimal import Decimal
 from django.db.models import Avg, F, When, Case, DecimalField
 
 from src.infra.database.models.network_node import NetworkNode
-from src.network.domain.abc_repositories.abc_network_node import \
-    INetworkNodeRepository
+from src.network.domain.abc_repositories.abc_network_node import INetworkNodeRepository
 from src.network.domain.entities.network_node import NetworkNodeEntity
 
 
 class NetworkNodeRepository(INetworkNodeRepository):
-
     @staticmethod
     def _to_entity(model: NetworkNode) -> NetworkNodeEntity:
         return NetworkNodeEntity(
@@ -56,8 +54,7 @@ class NetworkNodeRepository(INetworkNodeRepository):
         return [self._to_entity(m) for m in models]
 
     def get_with_debt_above_average(self) -> list[NetworkNodeEntity]:
-        avg_debt = NetworkNode.objects.aggregate(avg_debt=Avg('debt'))[
-                       'avg_debt'] or Decimal('0')
+        avg_debt = NetworkNode.objects.aggregate(avg_debt=Avg("debt"))["avg_debt"] or Decimal("0")
         models = NetworkNode.objects.filter(debt__gt=avg_debt)
         return [self._to_entity(m) for m in models]
 
@@ -83,20 +80,19 @@ class NetworkNodeRepository(INetworkNodeRepository):
         NetworkNode.objects.filter(id=node_id).delete()
 
     def clear_debt(self, node_id: int) -> None:
-        NetworkNode.objects.filter(id=node_id).update(debt=Decimal('0'))
+        NetworkNode.objects.filter(id=node_id).update(debt=Decimal("0"))
 
     def bulk_clear_debts(self, node_ids: list[int]) -> None:
-        NetworkNode.objects.filter(id__in=node_ids).update(
-            debt=Decimal('0'))
+        NetworkNode.objects.filter(id__in=node_ids).update(debt=Decimal("0"))
 
     def increase_all_debts(self, amount: Decimal) -> None:
-        NetworkNode.objects.update(debt=F('debt') + amount)
+        NetworkNode.objects.update(debt=F("debt") + amount)
 
     def decrease_all_debts(self, amount: Decimal) -> None:
         NetworkNode.objects.update(
             debt=Case(
-                When(debt__lte=amount, then=Decimal('0')),
-                default=F('debt') - amount,
-                output_field=DecimalField()
+                When(debt__lte=amount, then=Decimal("0")),
+                default=F("debt") - amount,
+                output_field=DecimalField(),
             )
         )

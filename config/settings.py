@@ -45,8 +45,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "django_filters",
-    "src.network.infra"
-    "django.contrib.postgres",
+    "src.network.infradjango.contrib.postgres",
     "django_celery_beat",
 ]
 
@@ -120,9 +119,7 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
     # permissions
-    "DEFAULT_PERMISSION_CLASSES": (
-        "src.api.v1.permissions.is_active_employee",
-    ),
+    "DEFAULT_PERMISSION_CLASSES": ("src.api.v1.permissions.is_active_employee",),
     # render response
     "DEFAULT_RENDERER_CLASSES": ("rest_framework.renderers.JSONRenderer",),
     "DEFAULT_PARSER_CLASSES": ("rest_framework.parsers.JSONParser",),
